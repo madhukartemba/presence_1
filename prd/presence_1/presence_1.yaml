@@ -71,7 +71,7 @@ espnow:
       - lambda: |-
           handle_espnow_packet(info.src_addr, data, size);
 
-# Passive scan for eternal_nrf BTHome adverts (name "Eternal", UUID 0xFCD2).
+# Passive scan for eternal_nrf BTHome adverts (name "Eternal" or "MT", UUID 0xFCD2).
 # The window is almost the whole interval so a ~1.5 s burst is still heard
 # while Wi-Fi and ESP-NOW share the radio. Readings are published on the
 # ESPHome API, which Home Assistant already uses for this node.
@@ -91,7 +91,7 @@ esp32_ble_tracker:
                 break;
               }
             }
-            if (payload == nullptr || x.get_name() != "Eternal") return;
+            if (payload == nullptr || (x.get_name() != "Eternal" && x.get_name() != "MT")) return;
             const EternalBthome reading =
                 parse_eternal_bthome(payload->data(), payload->size());
             if (!reading.ok) return;
