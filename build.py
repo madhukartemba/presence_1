@@ -9,7 +9,7 @@ import shutil
 # --- Modified Constants ---
 VENV_DIRNAME = ".venv"
 REQUIRED_PYTHON = "python3.12"
-ESPHOME_VERSION = "2026.7.4"
+ESPHOME_VERSION = "2026.11.2"
 # --------------------------
 
 def find_project_root(start: Path) -> Path:

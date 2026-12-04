@@ -8,7 +8,7 @@ esphome:
     - ../presence_1_basic/bthome_eternal.h
   platformio_options:
     lib_deps:
-      - Xylopyrographer/LiteLED@3.0.1
+      - Xylopyrographer/LiteLED@3.3.1
   on_boot:
     - priority: 550
       then:
@@ -100,7 +100,8 @@ esp32_ble_tracker:
             static int last_button = -1;
             static int last_opening = -1;
             static std::string last_mac;
-            const std::string mac = x.address_str();
+            char mac_buf[esp32_ble_tracker::ESPBTDevice::MAC_ADDRESS_PRETTY_BUFFER_SIZE];
+            const std::string mac = x.address_str_to(mac_buf);
             const bool edge =
                 (reading.has_button && (int) reading.button != last_button) ||
                 (reading.has_opening && (int) reading.opening != last_opening) ||
